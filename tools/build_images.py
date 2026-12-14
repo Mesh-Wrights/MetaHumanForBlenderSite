@@ -64,12 +64,12 @@ total += save(base, "hero/base.webp", 84)
 for f in sorted((REN / "hero").glob("[ul]_*.png")):
     im = Image.open(f)
     im = im.crop((0, 0, 560, 310 if f.name[0] == "u" else 429))
-    total += save(im, f"hero/{f.stem}.webp", 74)
-for i in range(0, 36, 1):
+    total += save(im, f"hero/{f.stem}.webp", 56)          # over a hundred of them load with the page
+for i in range(18):                                        # from rest to the smile; the page plays them back too
     total += save(Image.open(REN / f"turn/{i:02d}.png"), f"turn/{i:02d}.webp", 72, (720, 800))
 for on in ("on", "off"):
     for i in range(20):
-        total += save(Image.open(REN / f"arm/{on}_{i:02d}.png"), f"arm/{on}_{i:02d}.webp", 72)
+        total += save(Image.open(REN / f"arm/{on}_{i:02d}.png"), f"arm/{on}_{i:02d}.webp", 60)
 print("renders", total // 1024, "KB")
 
 # the bench, in planes. Cropped planes record where they sit, in percent of the 16:9 frame.

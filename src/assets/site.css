@@ -78,7 +78,7 @@ kbd { font: inherit; font-weight: 700; border: 1px solid var(--rule); border-bot
 .bust canvas, .bust img { position: absolute; bottom: -9%; right: 0; height: 112%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 80%, transparent 99%); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 80%, transparent 99%); }
 .board { position: absolute; z-index: 3; right: var(--edge); bottom: 0; height: min(100%, 57vw); width: clamp(190px, 15vw, 250px); }
 .board .slide { position: absolute; top: var(--at); left: 0; right: 0; }
-.board p { position: absolute; top: 67%; font-size: .9375rem; line-height: 1.45; padding: 0 16px; }
+.board p { position: absolute; top: 66%; font-size: .9375rem; line-height: 1.45; padding: 12px 18px 14px; border-radius: 14px; background: rgb(240 243 237 / .9); }     /* it lies over the jacket */
 
 .facts { list-style: none; margin: 0; padding: 22px var(--edge); display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 12px 40px; background: var(--ink); color: #cfd9cc; }
 .facts a { display: flex; align-items: center; gap: 10px; text-decoration: none; }

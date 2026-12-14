@@ -31,7 +31,7 @@ describes what people can install. `TAG=v1.0.8 npm run build` builds for another
 | `src/roadmap.json` | Coming next. `checked` is the release it was last compared with |
 | `src/docs.html`, `src/doc.html` | The documentation home, and the frame around each guide page |
 | `src/assets/` | Styles and scripts, no framework |
-| `src/img/hero`, `turn`, `arm` | Frames posed by the add-on and rendered in Blender |
+| `src/img/hero`, `turn`, `arm` | Frames posed by the add-on and rendered in Blender, wearing a generated illustration: its clay, hair and clothes follow the posed mesh |
 | `src/img/ui` | Screenshots of the add-on in Blender |
 | `src/img/bench`, `art` | Generated illustrations |
 | `build.mjs` | Builds `dist/` |

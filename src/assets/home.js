@@ -215,7 +215,7 @@ face().catch(() => {});                                     // without its frame
 // ---------------------------------------------------------------- what moves with the scroll
 const turn = { canvas: document.getElementById("turn"), at: "" };
 turn.frames = reel(turn.canvas, 720, 800, () => ask());
-for (let i = still.matches ? 22 : 0; i < (still.matches ? 23 : 36); i++) turn.frames.load(`turn/${pad(i)}`);
+for (let i = still.matches ? 13 : 0; i < (still.matches ? 14 : 18); i++) turn.frames.load(`turn/${pad(i)}`);
 const planes = Object.fromEntries([...document.querySelectorAll(".plane")].map((e) => [e.dataset.plane, e]));
 const bench = document.getElementById("bench"), note = document.querySelector(".bench-note"), title = document.getElementById("bench-title");
 const top = document.querySelector(".top");
@@ -228,7 +228,8 @@ function scrolled() {
   // how far an element's block has travelled through the window: 0 when it enters below, 1 when it has left above
   const travel = (e) => { const r = e.parentElement.getBoundingClientRect(); return clamp((vh - r.top) / (vh + r.height)); };
 
-  const name = `turn/${pad(still.matches ? 22 : Math.round(clamp((travel(turn.canvas) - .18) / .6) * 35))}`, f = turn.frames.get(name);
+  const step = Math.round(clamp((travel(turn.canvas) - .18) / .6) * 35);         // up to the smile, and back
+  const name = `turn/${pad(still.matches ? 13 : Math.min(step, 35 - step))}`, f = turn.frames.get(name);
   if (f && name !== turn.at) {
     turn.at = name;
     const g = turn.canvas.getContext("2d");

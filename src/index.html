@@ -16,15 +16,15 @@
     <p class="actions"><a class="button" href="#download">Download {{version}}</a> <a class="button quiet" href="docs/">Read the documentation</a></p>
   </div>
   <div class="bust" data-drift="0.1">
-    <img src="img/hero/base.webp" width="1400" height="1500" alt="A clay-coloured MetaHuman head, posed by the add-on's face rig" fetchpriority="high">
-    <canvas id="face" width="1400" height="1500" role="img" aria-label="A clay-coloured MetaHuman head, posed by the add-on's face rig" hidden></canvas>
+    <img src="img/hero/base.webp" width="1400" height="1500" alt="A MetaHuman as a clay sculpture, with dark green hair and a basted linen jacket, posed by the add-on's face rig" fetchpriority="high">
+    <canvas id="face" width="1400" height="1500" role="img" aria-label="A MetaHuman as a clay sculpture, with dark green hair and a basted linen jacket, posed by the add-on's face rig" hidden></canvas>
   </div>
   <form class="board" id="board" autocomplete="off" aria-label="Move the face">
     <label class="slide" style="--at:21%"><input type="range" name="brow" min="-1" max="1" step="0.01" value="0" aria-label="Brows"><span>Brows</span><output aria-hidden="true"></output></label>
     <label class="slide" style="--at:30.5%"><input type="range" name="look" min="-1" max="1" step="0.01" value="0" aria-label="Eyes"><span>Eyes</span><output aria-hidden="true"></output></label>
     <label class="slide" style="--at:46%"><input type="range" name="mouth" min="-1" max="1" step="0.01" value="0.5" aria-label="Mouth"><span>Mouth</span><output aria-hidden="true"></output></label>
     <label class="slide" style="--at:55.5%"><input type="range" name="jaw" min="0" max="1" step="0.01" value="0" aria-label="Jaw"><span>Jaw</span><output aria-hidden="true"></output></label>
-    <p>Real output: the add-on posed this head with its face rig, and Blender rendered it.</p>
+    <p>The add-on's face rig makes every one of these moves, in Blender. The clay, the hair and the jacket are illustrated.</p>
   </form>
 </section>
 
@@ -66,7 +66,7 @@
       <div><dt><a href="docs/expression-poses/#see-the-face-as-the-game-shows-it">Game LOD</a></dt><dd>See what each expression still moves at the level of detail your game shows.</dd></div>
     </dl>
   </div>
-  <div class="picture"><img src="img/turn/22.webp" width="720" height="800" alt="The head, smiling" loading="lazy"><canvas id="turn" width="720" height="800" role="img" aria-label="The head turns and smiles as you scroll" hidden></canvas></div>
+  <div class="picture"><img src="img/turn/13.webp" width="720" height="800" alt="A clay bust with dark green hair, smiling" loading="lazy"><canvas id="turn" width="720" height="800" role="img" aria-label="A clay bust smiles as you scroll" hidden></canvas></div>
 </section>
 
 <section class="tool pose" aria-labelledby="t-pose">
@@ -77,8 +77,8 @@
     <p>It works on shoulders, elbows, knees, the neck and the other joints of the body rig.</p>
   </div>
   <div class="picture">
-    <img src="img/arm/on_19.webp" width="900" height="760" alt="A raised arm seen from behind: with the corrective poses, the shoulder keeps its shape" loading="lazy">
-    <canvas id="arm" width="900" height="760" role="img" aria-label="A raised arm seen from behind the shoulder, with or without corrective poses" hidden></canvas>
+    <img src="img/arm/on_19.webp" width="900" height="760" alt="A clay sculpture with dark green hair, its arm raised, seen from behind: with the corrective poses, the shoulder keeps its shape" loading="lazy">
+    <canvas id="arm" width="900" height="760" role="img" aria-label="A clay sculpture raises its arm, seen from behind the shoulder, with or without corrective poses" hidden></canvas>
     <form class="arm-form" id="armform" autocomplete="off" aria-label="Try the corrective poses">
       <label class="slide"><input type="range" name="raise" min="0" max="1" step="0.01" value="1" aria-label="Raise the arm"><span>Raise the arm</span><output aria-hidden="true"></output></label>
       <label class="switch"><input type="checkbox" name="on" checked><span>Corrective poses</span></label>
@@ -174,7 +174,7 @@
     <li><strong>Assemble it</strong> Press <kbd>N</kbd> and open the MetaHuman tab. Set your MetaHumans Directory, pick the character, turn on Combine Skeletons and click Assemble.</li>
   </ol>
   <p><a href="docs/getting-started/">Follow the step-by-step guide</a></p>
-  <p class="credits">The moving head, the shoulder and the Blender windows are the add-on at work. The workbench, the jacket, the hair and the wire head are generated illustrations.</p>
+  <p class="credits">The moves of the face, the shape of the shoulder and the Blender windows are the add-on at work. The clay, the hair and the clothes on the moving figures are generated illustrations, like the workbench, the jacket, the long hair and the wire head.</p>
 </section>
 </main>
 {{footer}}
