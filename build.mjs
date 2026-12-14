@@ -11,7 +11,7 @@ const REPO = "kvriel/MetaHumanForBlender";
 const ROOT = import.meta.dirname;
 const SRC = path.join(ROOT, "src");
 const DIST = path.join(ROOT, "dist");
-const SITE = process.env.SITE_URL ?? "https://reddwarf03.github.io/metahuman-for-blender-site/";
+const SITE = process.env.SITE_URL ?? "https://mesh-wrights.github.io/metahuman-for-blender-site/";
 const CACHE = path.join(ROOT, ".cache");
 const read = (f) => fs.readFileSync(path.join(SRC, f), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
