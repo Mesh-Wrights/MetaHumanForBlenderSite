@@ -1,0 +1,116 @@
+/* The clay page: site.css, plus section labels, a how-it-works strip, a tool index, a round-trip flow,
+   roadmap lanes and download cards. Same colours and type: the only red is still in the pictures. */
+.clay .kick { display: flex; align-items: center; gap: 12px; font-size: .8125rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); max-width: none; }
+.clay .kick b { font-stretch: 125%; font-weight: 800; letter-spacing: 0; font-size: .9375rem; color: var(--ink); }
+.clay .kick b::after { content: ""; display: inline-block; vertical-align: middle; width: 28px; height: 2px; margin-left: 12px; background: currentColor; }
+.clay .wide .kick, .clay .wide .kick b, .clay .flow .dark .kick { color: #9fb5a6; }
+.clay .head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: end; gap: 20px clamp(32px, 6vw, 110px); }
+.clay .head > div { display: grid; gap: 16px; }
+.clay .head h2 { max-width: 18em; }
+
+/* hero: the release, as a badge above the title */
+.badge a { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 6px; border-radius: 999px; background: rgb(255 255 255 / .55); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.badge a:hover { background: #fff; }
+.badge b { background: var(--ink); color: var(--light); border-radius: 999px; padding: 1px 10px; font-size: .8125rem; }
+.clay .hero-text { gap: 20px; }
+
+/* how it works */
+.how { background: var(--light); padding: var(--block) var(--edge); display: grid; gap: clamp(36px, 4vw, 64px); }
+.how ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; counter-reset: none; }
+.how li { display: grid; grid-template-rows: auto auto 1fr; gap: 14px; }
+.how .pic { position: relative; height: clamp(220px, 21vw, 300px); border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, var(--field), #c3ccbf); }
+.how .pic :is(img, canvas) { position: absolute; left: 50%; bottom: 0; height: 92%; width: auto; max-width: none; translate: -50% 0; }
+.how .pic span { position: absolute; left: 16px; top: 10px; font-stretch: 125%; font-weight: 800; font-size: 2.75rem; line-height: 1; color: rgb(16 56 45 / .18); }
+.how h3 { font-size: 1.1875rem; font-stretch: 112%; }
+.how li > p { color: var(--soft); }
+.how a { font-weight: 600; }
+
+/* the tool index */
+.index { padding: var(--block) var(--edge); display: grid; gap: clamp(36px, 4vw, 64px); }
+.groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; }
+.groups > div { display: grid; align-content: start; gap: 12px; }
+.groups h3 { display: flex; justify-content: space-between; align-items: baseline; font-stretch: 125%; font-weight: 800; font-size: 1.5rem; line-height: 1.1; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.groups h3 span { font-stretch: 100%; font-weight: 650; font-size: .875rem; color: var(--soft); }
+.groups > div > p { color: var(--soft); font-size: .9375rem; }
+.groups ul { list-style: none; margin: 0; padding: 0; }
+.groups li { border-top: 1px solid var(--rule); }
+.groups li:first-child { border-top: 0; }
+.groups a { display: grid; gap: 2px; padding: 12px 28px 12px 0; text-decoration: none; position: relative; }
+.groups a::after { content: "→"; position: absolute; right: 2px; top: 11px; font-weight: 700; transition: translate .2s; }
+.groups a:hover::after { translate: 4px 0; }
+.groups a:hover b { text-decoration: underline; }
+.groups a span { color: var(--soft); font-size: .9375rem; line-height: 1.45; }
+
+/* the tool sections take a label */
+.clay .tool .words, .clay .wide .words > div:first-child { gap: 16px; }
+.clay .wide .words > div:first-child { display: grid; }
+.clay .wide figure { margin: 0; display: grid; gap: 14px; }
+.clay .wide figure img { box-shadow: 0 40px 80px rgb(0 0 0 / .35); }
+.clay .wide figcaption { display: flex; flex-wrap: wrap; gap: 6px 28px; font-size: .9375rem; color: #9fb5a6; }
+.clay .wide figcaption b { color: #fff; }
+
+/* in, through Blender, out */
+.flowing { padding: var(--block) var(--edge); display: grid; gap: clamp(36px, 4vw, 64px); }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; }
+.flow > li { position: relative; display: grid; align-content: start; gap: 14px; padding: 26px; border-radius: 18px; background: var(--light); }
+.flow > li + li::before { content: "→"; position: absolute; left: -42px; top: 50%; translate: 0 -50%; font-size: 1.5rem; font-weight: 700; }
+.flow > li.dark { background: var(--ink); color: #bccabb; --focus: #fff; }
+.flow .dark h3, .flow .dark a { color: #fff; }
+.flow h3 { font-size: 1.25rem; font-stretch: 112%; }
+.flow h3 a { text-decoration: none; }
+.flow h3 a:hover { text-decoration: underline; }
+.flow > li > p:not(.kick):not(.tip) { color: var(--soft); }
+.flow > li.dark > p:not(.kick):not(.tip) { color: #bccabb; }
+.flow .dark .tip { background: rgb(255 255 255 / .08); color: #e6ebe2; }
+.flow .dark .tip strong { color: #fff; }
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { font: .875rem/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 7px 10px; overflow-wrap: anywhere; }
+
+/* coming next, in lanes */
+.road { background: #b9c4b4; padding: var(--block) var(--edge); display: grid; gap: clamp(36px, 4vw, 64px); }
+.road .head { grid-template-columns: 220px minmax(0, 1fr); }
+.road .head :is(img, canvas) { width: 100%; height: auto; }
+.road .lead { color: #234a3d; }
+.road .lead a { color: var(--ink); font-weight: 650; }
+.lanes { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1.6fr); gap: 40px 28px; align-items: start; }
+.lanes > div { display: grid; gap: 14px; }
+.lanes h3 { padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.lanes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lanes li { padding: 15px 18px; border-radius: 14px; color: #234a3d; font-size: .9375rem; line-height: 1.45; }
+.lanes li strong { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 4px; }
+.doing li { background: var(--ink); color: #bccabb; --focus: #fff; }
+.doing li strong, .doing li a { color: #fff; }
+.planned li { background: var(--light); }
+.ideas ul { grid-template-columns: 1fr 1fr; }
+.ideas li { border: 1.5px dashed rgb(16 56 45 / .45); }
+
+/* download cards */
+.clay .download { gap: 32px; }
+.clay .download h2 { font-size: clamp(2.25rem, 4.6vw, 4.5rem); line-height: 1; }
+.cards { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cards a { display: grid; grid-template-columns: 1fr auto; gap: 20px 12px; height: 100%; box-sizing: border-box; padding: 24px; border-radius: 18px; border: 2px solid var(--ink); background: #fff; text-decoration: none; transition: translate .2s, box-shadow .2s; }
+.cards a:hover { translate: 0 -3px; box-shadow: 0 14px 30px rgb(16 56 45 / .16); }
+.cards b { font-size: 1.25rem; font-stretch: 112%; font-weight: 750; }
+.cards b::after { content: "↓"; float: right; }
+.cards b { grid-column: 1 / -1; }
+.cards span { color: var(--soft); font-size: .9375rem; }
+.cards li:first-child a { background: var(--ink); color: var(--light); --focus: #fff; }
+.cards li:first-child span { color: #bccabb; }
+
+@media (max-width: 1100px) {
+  .how ol, .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lanes { grid-template-columns: 1fr 1fr; }
+  .lanes .ideas { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .clay .head, .road .head, .flow, .cards { grid-template-columns: minmax(0, 1fr); }
+  .road .head :is(img, canvas) { max-width: 160px; }
+  .flow { gap: 40px; }
+  .flow > li + li::before { content: "↓"; left: 50%; top: -34px; translate: -50% 0; }
+}
+@media (max-width: 560px) {
+  .how ol, .groups, .lanes, .ideas ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .groups a::after, .cards a { transition: none; }
+}
