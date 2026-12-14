@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import MarkdownIt from "markdown-it";
 
-const REPO = "kvriel/MetaHumanForBlender";
+const REPO = "Mesh-Wrights/MetaHumanForBlender";
 const ROOT = import.meta.dirname;
 const SRC = path.join(ROOT, "src");
 const DIST = path.join(ROOT, "dist");

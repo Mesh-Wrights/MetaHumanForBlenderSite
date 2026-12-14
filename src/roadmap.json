@@ -4,24 +4,24 @@
     {
       "name": "Push Out",
       "what": "Move a garment back above the skin where it goes under.",
-      "url": "https://github.com/kvriel/MetaHumanForBlender/pull/66"
+      "url": "https://github.com/Mesh-Wrights/MetaHumanForBlender/pull/66"
     }
   ],
   "planned": [
     {
       "name": "Neutral From Mesh, any topology",
       "what": "Start from a head that doesn't share the MetaHuman topology.",
-      "url": "https://github.com/kvriel/MetaHumanForBlender/issues/44"
+      "url": "https://github.com/Mesh-Wrights/MetaHumanForBlender/issues/44"
     },
     {
       "name": "Neckline",
       "what": "Reshape the neck with the body following.",
-      "url": "https://github.com/kvriel/MetaHumanForBlender/issues/41"
+      "url": "https://github.com/Mesh-Wrights/MetaHumanForBlender/issues/41"
     },
     {
       "name": "Body joints and lower LODs",
       "what": "Match the joints and carry edits to lower levels of detail on the body, as on the face.",
-      "url": "https://github.com/kvriel/MetaHumanForBlender/issues/35"
+      "url": "https://github.com/Mesh-Wrights/MetaHumanForBlender/issues/35"
     }
   ],
   "ideas": [

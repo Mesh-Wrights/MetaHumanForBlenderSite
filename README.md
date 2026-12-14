@@ -1,7 +1,7 @@
 # MetaHuman for Blender: website
 
 The landing page and the documentation site of
-[MetaHuman for Blender](https://github.com/kvriel/MetaHumanForBlender), a free, open source Blender
+[MetaHuman for Blender](https://github.com/Mesh-Wrights/MetaHumanForBlender), a free, open source Blender
 add-on for MetaHuman characters.
 
 It is an independent project, with no affiliation with Epic Games, the maker of Unreal Engine and
