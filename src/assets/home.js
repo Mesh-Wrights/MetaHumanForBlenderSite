@@ -194,24 +194,6 @@ async function face() {
 }
 face().catch(() => {});                                     // without its frames, the picture stays
 
-// ---------------------------------------------------------------- the shoulder
-{
-  const canvas = document.getElementById("arm"), g = canvas.getContext("2d"), form = document.getElementById("armform");
-  const name = (i) => `arm/${form.elements.on.checked ? "on" : "off"}_${pad(i)}`;
-  const draw = () => {
-    const f = frames.get(name(Math.round(form.elements.raise.value * 19)));
-    if (!f) return;
-    g.clearRect(0, 0, 900, 760);
-    g.drawImage(f, 0, 0, 900, 760);
-    reveal(canvas);
-  };
-  const frames = reel(canvas, 900, 760, draw);
-  const fetchAll = () => { for (let i = 19; i >= 0; i--) frames.load(name(i)); };
-  form.addEventListener("input", () => { fetchAll(); draw(); });
-  form.addEventListener("submit", (e) => e.preventDefault());
-  fetchAll();
-}
-
 // ---------------------------------------------------------------- what moves with the scroll
 const turn = { canvas: document.getElementById("turn"), at: "" };
 turn.frames = reel(turn.canvas, 720, 800, () => ask());

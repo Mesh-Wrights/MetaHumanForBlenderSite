@@ -2,15 +2,18 @@
 <html lang="en">
 <head>
 {{head}}
+<link rel="stylesheet" href="{{root}}assets/clay.css">
+<script src="assets/motion.js" defer></script>
 <script src="assets/home.js" type="module"></script>
-<noscript><style>.board, .arm-form { display: none; }</style></noscript>
+<noscript><style>.board { display: none; }</style></noscript>
 </head>
-<body class="home">
+<body class="home clay">
 {{header}}
 <main id="main">
 
 <section class="hero" aria-labelledby="h1">
   <div class="hero-text" data-drift="-0.12">
+    <p class="badge"><a href="{{notes}}"><b>{{version}}</b> Released {{date}}</a></p>
     <h1 id="h1">Your MetaHumans, alive in Blender</h1>
     <p class="lead">A free, open source add-on. Assemble a MetaHuman from its DNA, sculpt its expressions, fix how its body bends, then export it to Unreal Engine 5.</p>
     <p class="actions"><a class="button" href="#download">Download {{version}}</a> <a class="button quiet" href="docs/">Read the documentation</a></p>
@@ -24,7 +27,7 @@
     <label class="slide" style="--at:30.5%"><input type="range" name="look" min="-1" max="1" step="0.01" value="0" aria-label="Eyes"><span>Eyes</span><output aria-hidden="true"></output></label>
     <label class="slide" style="--at:46%"><input type="range" name="mouth" min="-1" max="1" step="0.01" value="0.5" aria-label="Mouth"><span>Mouth</span><output aria-hidden="true"></output></label>
     <label class="slide" style="--at:55.5%"><input type="range" name="jaw" min="0" max="1" step="0.01" value="0" aria-label="Jaw"><span>Jaw</span><output aria-hidden="true"></output></label>
-    <p>The add-on's face rig makes every one of these moves, in Blender. The clay, the hair and the jacket are illustrated.</p>
+    <p>The add-on's face rig makes every one of these moves, in Blender. The clay, the hair and the jacket are illustrated. Move a slider.</p>
   </form>
 </section>
 
@@ -34,6 +37,19 @@
   <li><strong>Windows, macOS, Linux</strong></li>
   <li><strong>GPL-3.0</strong>, no paid version, no account</li>
 </ul>
+
+<section class="how" id="how" aria-labelledby="t-how">
+  <div class="head">
+    <div><p class="kick"><b>00</b> How it works</p><h2 id="t-how">From a folder of DNA to a character you can direct</h2></div>
+    <p class="lead">Four steps, all inside Blender. Every move is the add-on's own output; the clay, the hair, the clothes and the sculptor's tools are illustrations.</p>
+  </div>
+  <ol>
+    <li><div class="pic"><img data-motion="mouth" src="img/art/armature.webp" width="778" height="1400" alt="Illustration: a wire armature of a head with the first lumps of clay on it" loading="lazy"><span aria-hidden="true">01</span></div><h3>Bring the DNA</h3><p>Use Export to DCC in MetaHuman Creator. Each character is one folder: head.dna, body.dna and its maps.</p></li>
+    <li><div class="pic"><img src="img/bench/maquette.webp" width="358" height="487" alt="Illustration: a roughly blocked-out clay head on a stand" loading="lazy"><span aria-hidden="true">02</span></div><h3>Assemble it</h3><p>The <a href="docs/character-assembler/">Character Assembler</a> builds the meshes, materials, skeleton, face board and live rig.</p></li>
+    <li><div class="pic"><img src="img/turn/13.webp" width="720" height="800" alt="A clay bust with dark green hair, smiling" loading="lazy"><span aria-hidden="true">03</span></div><h3>Sculpt and move</h3><p>Reshape the face, sculpt its expressions, keep the shoulder when the arm goes up, and animate from the face board.</p></li>
+    <li><div class="pic"><img data-motion="cloth" src="img/art/garment.webp" width="907" height="1400" alt="Illustration: a linen jacket on a clay torso" loading="lazy"><span aria-hidden="true">04</span></div><h3>Dress and send</h3><p>Bind your own clothes, find where the skin shows, export the hair, then send the character back to Unreal.</p></li>
+  </ol>
+</section>
 
 <section class="bench" id="bench" aria-labelledby="bench-title">
   <div class="stage">
@@ -48,13 +64,44 @@
       <img class="plane" data-plane="maquette" src="img/bench/maquette.webp" width="358" height="487" alt="" loading="lazy">
       <img class="plane" data-plane="jar" src="img/bench/jar.webp" width="506" height="470" alt="" loading="lazy">
     </div>
-    <p class="bench-note">Press <kbd>N</kbd> in the 3D Viewport and open the MetaHuman tab. This is the Expression Editor, recorded in Blender with release 1.0.9.</p>
+    <p class="bench-note">Press <kbd>N</kbd> in the 3D Viewport and open the MetaHuman tab. This is the Expression Editor, recorded in Blender with release {{version}}.</p>
   </div>
 </section>
 
-<div id="tools">
+<section class="index" id="tools" aria-labelledby="t-index">
+  <div class="head">
+    <div><p class="kick"><b>14</b> Tools</p><h2 id="t-index">Fourteen tools, one tab</h2></div>
+    <p class="lead">Each one has its own page in the documentation. Here they are in the order you will use them.</p>
+  </div>
+  <div class="groups">
+    <div><h3>Build <span>03</span></h3><p>Put the character together</p><ul>
+      <li><a href="docs/character-assembler/"><b>Character Assembler</b><span>Meshes, materials, skeleton, face board and live rig, from the DNA.</span></a></li>
+      <li><a href="docs/character-assembler/#dress-the-character-bind-to-body"><b>Bind to Body</b><span>Give your clothes, hair cards or jewellery the body's skin weights.</span></a></li>
+      <li><a href="docs/character-assembler/#check-where-the-skin-shows-through-penetration-report"><b>Penetration Report</b><span>Find where the skin pushes through, in millimetres.</span></a></li>
+    </ul></div>
+    <div><h3>Sculpt <span>06</span></h3><p>Change the face itself</p><ul>
+      <li><a href="docs/expression-poses/"><b>Expression Poses</b><span>Sculpt an expression, or take its shape from a scan.</span></a></li>
+      <li><a href="docs/neutral-pose/"><b>Neutral Pose</b><span>Reshape the face at rest; joints and LODs follow.</span></a></li>
+      <li><a href="docs/neutral-pose/#transfer-a-painted-texture-to-the-head"><b>Transfer Texture</b><span>Bake a painted head onto the MetaHuman's UVs.</span></a></li>
+      <li><a href="docs/skin-weights/"><b>Skin Weights</b><span>Paint how the skin follows each face joint.</span></a></li>
+      <li><a href="docs/joints-matching/"><b>Joints Matching</b><span>Fit the joints to a reshaped face.</span></a></li>
+      <li><a href="docs/expression-poses/#see-the-face-as-the-game-shows-it"><b>Game LOD</b><span>See what each expression still moves in your game.</span></a></li>
+    </ul></div>
+    <div><h3>Move <span>03</span></h3><p>Make it act</p><ul>
+      <li><a href="docs/face-rig/"><b>Face Rig</b><span>The face board runs live while you work.</span></a></li>
+      <li><a href="docs/face-rig/#bake-the-animation-for-playback-and-rendering"><b>Bake Rig Animation</b><span>Key the result so the shot plays anywhere.</span></a></li>
+      <li><a href="docs/pose-editor/"><b>Pose Editor</b><span>Corrective poses for shoulders, elbows, knees and neck.</span></a></li>
+    </ul></div>
+    <div><h3>Send <span>02</span></h3><p>Take it back to Unreal</p><ul>
+      <li><a href="docs/groom-exporter/"><b>Groom Exporter</b><span>Blender hair to an Alembic groom, guides included.</span></a></li>
+      <li><a href="docs/export-to-unreal/"><b>Export to Unreal</b><span>DNA, FBX, face curves and a script to load them.</span></a></li>
+    </ul></div>
+  </div>
+</section>
+
 <section class="tool expression" aria-labelledby="t-expr">
   <div class="words">
+    <p class="kick"><b>01</b> Sculpt · Expression Editor</p>
     <h2 id="t-expr">Change what a smile looks like</h2>
     <p>The Expression Editor opens up the face itself. Sculpt with Blender's brushes, and the rig keeps working on top of your changes.</p>
     <dl>
@@ -69,103 +116,94 @@
   <div class="picture"><img src="img/turn/13.webp" width="720" height="800" alt="A clay bust with dark green hair, smiling" loading="lazy"><canvas id="turn" width="720" height="800" role="img" aria-label="A clay bust smiles as you scroll" hidden></canvas></div>
 </section>
 
-<section class="tool pose" aria-labelledby="t-pose">
-  <div class="words">
-    <h2 id="t-pose">Keep the shoulder when the arm goes up</h2>
-    <p>Raise the arm, then turn the corrective poses off: the shoulder caves in.</p>
-    <p>The <a href="docs/pose-editor/">Pose Editor</a> edits those poses. Shape the helper joints, mirror the result to the other side, add in-between steps, and validate before you export.</p>
-    <p>It works on shoulders, elbows, knees, the neck and the other joints of the body rig.</p>
-  </div>
-  <div class="picture">
-    <img src="img/arm/on_19.webp" width="900" height="760" alt="A clay sculpture with dark green hair, its arm raised, seen from behind: with the corrective poses, the shoulder keeps its shape" loading="lazy">
-    <canvas id="arm" width="900" height="760" role="img" aria-label="A clay sculpture raises its arm, seen from behind the shoulder, with or without corrective poses" hidden></canvas>
-    <form class="arm-form" id="armform" autocomplete="off" aria-label="Try the corrective poses">
-      <label class="slide"><input type="range" name="raise" min="0" max="1" step="0.01" value="1" aria-label="Raise the arm"><span>Raise the arm</span><output aria-hidden="true"></output></label>
-      <label class="switch"><input type="checkbox" name="on" checked><span>Corrective poses</span></label>
-    </form>
-  </div>
-</section>
-
 <section class="wide" aria-labelledby="t-face">
   <div class="words">
-    <h2 id="t-face">Animate from the face board</h2>
+    <div><p class="kick"><b>02</b> Move · Face Rig</p><h2 id="t-face">Animate from the face board</h2></div>
     <div>
       <p>The <a href="docs/face-rig/">Face Rig</a> runs while you work. Pull the knobs of the MetaHuman face board or key the raw controls, and aim the eyes at a target. With your character's textures, wrinkle maps follow the expression.</p>
       <p><a href="docs/face-rig/#bake-the-animation-for-playback-and-rendering">Bake Rig Animation</a> keys the result on every frame. The shot then plays and renders on any computer, even without the add-on. Un-bake before you export the face animation to Unreal.</p>
     </div>
   </div>
-  <a class="zoom" href="img/ui/face.webp" data-drift="0.04"><img src="img/ui/face.webp" width="1920" height="1080" loading="lazy" alt="Blender with the Face Rig panel open: a smiling clay-coloured MetaHuman beside its face board and tweaker controls"></a>
+  <figure>
+    <a class="zoom" href="img/ui/face.webp" data-drift="0.04"><img src="img/ui/face.webp" width="1920" height="1080" loading="lazy" alt="Blender with the Face Rig panel open: a smiling clay-coloured MetaHuman beside its face board and tweaker controls"></a>
+    <figcaption><span><b>Recorded in Blender</b> with release {{version}}</span><span>Click the picture to see it full size</span></figcaption>
+  </figure>
 </section>
 
 <section class="tool cloth" aria-labelledby="t-cloth">
   <div class="words">
+    <p class="kick"><b>03</b> Build · Character Assembler</p>
     <h2 id="t-cloth">Dress it, then find where the skin shows</h2>
     <p><a href="docs/character-assembler/#dress-the-character-bind-to-body">Bind to Body</a> gives your own clothes, hair cards or jewellery the skin weights of the MetaHuman body.</p>
     <p>The <a href="docs/character-assembler/#check-where-the-skin-shows-through-penetration-report">Penetration Report</a> then checks them against the skin, on one frame or a whole animation. It names the deepest spot in millimetres and can colour the garment where it goes under.</p>
   </div>
-  <img class="art" data-tilt style="--ratio:0.6479" src="img/art/garment.webp" width="907" height="1400" loading="lazy" alt="Illustration: a linen jacket on a clay torso, with red pins where the clay pushes through the cloth">
+  <img class="art" data-tilt data-motion="cloth" src="img/art/garment.webp" width="907" height="1400" loading="lazy" alt="Illustration: a linen jacket on a clay torso, with red pins where the clay pushes through the cloth">
 </section>
 
 <section class="tool hair" aria-labelledby="t-hair">
-  <img class="art" data-tilt style="--ratio:0.7179" src="img/art/hair.webp" width="1005" height="1400" loading="lazy" alt="Illustration: a clay head in profile, its long hair implanted strand by strand">
+  <img class="art" data-tilt data-motion="hair" src="img/art/hair.webp" width="1005" height="1400" loading="lazy" alt="Illustration: a clay head in profile, its long hair implanted strand by strand">
   <div class="words">
+    <p class="kick"><b>04</b> Send · Groom Exporter</p>
     <h2 id="t-hair">Comb in Blender, import as a groom</h2>
     <p>Style hair with Blender's own hair tools. The <a href="docs/groom-exporter/">Groom Exporter</a> writes the curves you pick to an Alembic file with the attributes Unreal's groom importer expects, guides included.</p>
     <p>Save the settings as a preset. On the next character, hair objects with the same names get the same settings.</p>
   </div>
 </section>
 
-<section class="files" aria-labelledby="t-files">
-  <h2 id="t-files">What goes in, what comes out</h2>
-  <div class="trip">
-    <div>
-      <h3>From MetaHuman Creator</h3>
-      <p>Use Export to DCC. Each character is one folder.</p>
-      <ul><li>head.dna</li><li>body.dna</li><li>Maps folder</li></ul>
-    </div>
-    <div>
-      <h3>In Blender</h3>
-      <p>The <a href="docs/character-assembler/">Character Assembler</a> builds the meshes, materials, skeleton, face board and live rig.</p>
-      <p class="tip">Turn on Combine Skeletons before you assemble if the character goes back to Unreal. Without it, the export leaves out the head DNA and the face animation.</p>
-    </div>
-    <div>
-      <h3>Back to Unreal Engine</h3>
-      <p><a href="docs/export-to-unreal/">Export to Unreal</a> writes the files, and a script that loads the face animation in the editor.</p>
-      <ul><li>name_head.dna, name_body.dna</li><li>name.fbx</li><li>name_face_curves.json</li><li>hair as Alembic, from the Groom Exporter</li></ul>
-    </div>
+<section class="flowing" aria-labelledby="t-files">
+  <div class="head">
+    <div><p class="kick"><b>05</b> Round trip</p><h2 id="t-files">What goes in, what comes out</h2></div>
+    <p class="lead">Building the MetaHuman in Unreal instead? Export only your clothes, on the body skeleton.</p>
   </div>
-  <p class="aside">Building the MetaHuman in Unreal instead? Export only your clothes, on the body skeleton.</p>
+  <ol class="flow">
+    <li>
+      <p class="kick">In · MetaHuman Creator</p>
+      <h3>Export to DCC</h3>
+      <p>Each character is one folder.</p>
+      <ul class="tags"><li>head.dna</li><li>body.dna</li><li>Maps/</li></ul>
+    </li>
+    <li class="dark">
+      <p class="kick">In Blender</p>
+      <h3><a href="docs/character-assembler/">Character Assembler</a></h3>
+      <p>Builds the meshes, materials, skeleton, face board and live rig.</p>
+      <p class="tip"><strong>Turn on Combine Skeletons</strong> before you assemble if the character goes back to Unreal. Without it, the export leaves out the head DNA and the face animation.</p>
+    </li>
+    <li>
+      <p class="kick">Out · Unreal Engine</p>
+      <h3><a href="docs/export-to-unreal/">Export to Unreal</a></h3>
+      <p>Writes the files, and a script that loads the face animation in the editor.</p>
+      <ul class="tags"><li>name_head.dna</li><li>name_body.dna</li><li>name.fbx</li><li>name_face_curves.json</li><li>hair as Alembic</li></ul>
+    </li>
+  </ol>
 </section>
-</div>
 
-<section class="roadmap" id="next" aria-labelledby="t-next">
-  <img class="art" data-tilt style="--ratio:0.5557" src="img/art/armature.webp" width="778" height="1400" loading="lazy" alt="Illustration: a wire armature of a head with the first lumps of clay on it">
-  <div class="words">
-    <h2 id="t-next">Coming next</h2>
-    <p>None of this is in release {{checked}}.</p>
-    <h3>In progress</h3>
-    <ul>
+<section class="road" id="next" aria-labelledby="t-next">
+  <div class="head">
+    <img data-motion="mouth" src="img/art/armature.webp" width="778" height="1400" loading="lazy" alt="Illustration: a wire armature of a head with the first lumps of clay on it">
+    <div><p class="kick"><b>06</b> Roadmap</p><h2 id="t-next">Coming next</h2><p class="lead">None of this is in release {{checked}}. <a href="{{repo}}/issues">Tell us what is missing</a></p></div>
+  </div>
+  <div class="lanes">
+    <div class="doing"><h3>In progress</h3><ul>
 {{doing}}
-    </ul>
-    <h3>Planned</h3>
-    <ul>
+    </ul></div>
+    <div class="planned"><h3>Planned</h3><ul>
 {{planned}}
-    </ul>
-    <h3>Ideas, with no date and no promise</h3>
-    <ul class="ideas">
+    </ul></div>
+    <div class="ideas"><h3>Ideas, with no date and no promise</h3><ul>
 {{ideas}}
-    </ul>
-    <p><a href="{{repo}}/issues">Tell us what is missing</a></p>
+    </ul></div>
   </div>
 </section>
 
 <section class="download" id="download" aria-labelledby="t-dl">
-  <h2 id="t-dl">Free means all of it</h2>
-  <p class="lead">There is one version of this add-on, with every released tool in it. Nothing to buy, no account, no licence key. The code is on <a href="{{repo}}">GitHub</a>: read it, change it, send a pull request.</p>
-  <ul class="platforms">
-    <li><a class="button" href="{{win}}">Windows installer</a><span>{{winsize}}, picks your Blender versions</span></li>
-    <li><a class="button" href="{{mac}}">macOS installer</a><span>{{macsize}}, unzip and double-click</span></li>
-    <li><a class="button" href="{{zip}}">Extension zip</a><span>{{zipsize}}, any platform, drag it into Blender</span></li>
+  <div class="head">
+    <div><p class="kick"><b>07</b> Download</p><h2 id="t-dl">Free means all of it</h2></div>
+    <p class="lead">There is one version of this add-on, with every released tool in it. Nothing to buy, no account, no licence key. The code is on <a href="{{repo}}">GitHub</a>: read it, change it, send a pull request.</p>
+  </div>
+  <ul class="cards">
+    <li><a href="{{win}}"><b>Windows installer</b><span>Picks your Blender versions</span><span>{{winsize}}</span></a></li>
+    <li><a href="{{mac}}"><b>macOS installer</b><span>Unzip and double-click</span><span>{{macsize}}</span></a></li>
+    <li><a href="{{zip}}"><b>Extension zip</b><span>Any platform, drag it into Blender</span><span>{{zipsize}}</span></a></li>
   </ul>
   <p class="release">Release {{version}}, {{date}}. <a href="{{notes}}">Release notes</a></p>
   <ol class="steps">
@@ -174,10 +212,10 @@
     <li><strong>Assemble it</strong> Press <kbd>N</kbd> and open the MetaHuman tab. Set your MetaHumans Directory, pick the character, turn on Combine Skeletons and click Assemble.</li>
   </ol>
   <p><a href="docs/getting-started/">Follow the step-by-step guide</a></p>
-  <p class="credits">The moves of the face, the shape of the shoulder and the Blender windows are the add-on at work. The clay, the hair and the clothes on the moving figures are generated illustrations, like the workbench, the jacket, the long hair and the wire head.</p>
 </section>
 </main>
 {{footer}}
+
 <dialog class="viewer" id="viewer" aria-labelledby="caption"><button type="button">Close</button><div><img alt=""></div><p id="caption"></p></dialog>
 </body>
 </html>
