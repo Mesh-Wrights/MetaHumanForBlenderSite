@@ -4,6 +4,7 @@
 {{head}}
 <link rel="stylesheet" href="{{root}}assets/clay.css">
 <script src="assets/motion.js" defer></script>
+<script src="assets/release.js" defer></script>
 <script src="assets/home.js" type="module"></script>
 <noscript><style>.board { display: none; }</style></noscript>
 </head>
@@ -13,10 +14,10 @@
 
 <section class="hero" aria-labelledby="h1">
   <div class="hero-text" data-drift="-0.12">
-    <p class="badge"><a href="{{notes}}"><b>{{version}}</b> Released {{date}}</a></p>
+    <p class="badge"><a href="{{notes}}" data-release-href="notes"><b data-release="version">{{version}}</b> Released <span data-release="date">{{date}}</span></a></p>
     <h1 id="h1">Your MetaHumans, alive in Blender</h1>
     <p class="lead">A free, open source add-on. Assemble a MetaHuman from its DNA, sculpt its expressions, fix how its body bends, then export it to Unreal Engine 5.</p>
-    <p class="actions"><a class="button" href="#download">Download {{version}}</a> <a class="button quiet" href="docs/">Read the documentation</a></p>
+    <p class="actions"><a class="button" href="#download">Download <span data-release="version">{{version}}</span></a> <a class="button quiet" href="docs/">Read the documentation</a></p>
   </div>
   <div class="bust" data-drift="0.1">
     <img src="img/hero/base.webp" width="1400" height="1500" alt="A MetaHuman as a clay sculpture, with dark green hair and a basted linen jacket, posed by the add-on's face rig" fetchpriority="high">
@@ -201,11 +202,11 @@
     <p class="lead">There is one version of this add-on, with every released tool in it. Nothing to buy, no account, no licence key. The code is on <a href="{{repo}}">GitHub</a>: read it, change it, send a pull request.</p>
   </div>
   <ul class="cards">
-    <li><a href="{{win}}"><b>Windows installer</b><span>Picks your Blender versions</span><span>{{winsize}}</span></a></li>
-    <li><a href="{{mac}}"><b>macOS installer</b><span>Unzip and double-click</span><span>{{macsize}}</span></a></li>
-    <li><a href="{{zip}}"><b>Extension zip</b><span>Any platform, drag it into Blender</span><span>{{zipsize}}</span></a></li>
+    <li><a href="{{win}}" data-release-href="win"><b>Windows installer</b><span>Picks your Blender versions</span><span data-release="winsize">{{winsize}}</span></a></li>
+    <li><a href="{{mac}}" data-release-href="mac"><b>macOS installer</b><span>Unzip and double-click</span><span data-release="macsize">{{macsize}}</span></a></li>
+    <li><a href="{{zip}}" data-release-href="zip"><b>Extension zip</b><span>Any platform, drag it into Blender</span><span data-release="zipsize">{{zipsize}}</span></a></li>
   </ul>
-  <p class="release">Release {{version}}, {{date}}. <a href="{{notes}}">Release notes</a></p>
+  <p class="release">Release <span data-release="version">{{version}}</span>, <span data-release="date">{{date}}</span>. <a href="{{notes}}" data-release-href="notes">Release notes</a></p>
   <ol class="steps">
     <li><strong>Install the add-on</strong> Run the installer, or drag the zip into Blender.</li>
     <li><strong>Export a MetaHuman</strong> In MetaHuman Creator, use Export to DCC.</li>
