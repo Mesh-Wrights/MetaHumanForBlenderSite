@@ -31,7 +31,7 @@ for (const [page, t] of text) {
     const href = raw.replace(/&amp;/g, "&");
     if (href.startsWith("#")) {                                       // on this page
       links++;
-      if (!ids.get(page).has(decode(href.slice(1)))) fail(`${local(page)}: ${raw}`);
+      if (href !== "#" && !ids.get(page).has(decode(href.slice(1)))) fail(`${local(page)}: ${raw}`);
       continue;
     }
     let u;
@@ -39,15 +39,17 @@ for (const [page, t] of text) {
     if (u.origin !== site.origin) continue;                         // another site
     links++;
     if (!u.pathname.startsWith(BASE)) { fail(`${local(page)}: ${raw} leads outside the site`); continue; }
-    const rel = decode(u.pathname.slice(BASE.length)), hash = decode(u.hash.slice(1));
-    if (rel === null || hash === null) { fail(`${local(page)}: ${raw} is badly encoded`); continue; }
+    // decoded segment by segment: an encoded / is a character of a name, not a folder
+    const parts = u.pathname.slice(BASE.length).split("/").map(decode), hash = decode(u.hash.slice(1));
+    if (parts.includes(null) || hash === null || parts.some((s) => /[/\\]/.test(s))) { fail(`${local(page)}: ${raw} is badly encoded`); continue; }
+    const rel = parts.join("/");
     let to = path.join(DIST, rel);
     if (to !== DIST && !to.startsWith(DIST + path.sep)) { fail(`${local(page)}: ${raw} leads outside dist/`); continue; }
     if (fs.existsSync(to) && fs.statSync(to).isDirectory()) to = path.join(to, "index.html");
     if (fs.existsSync(to) && (!hash || ids.get(to)?.has(hash))) continue;
     fail(`${local(page)}: ${raw}`);
   }
-  if (/<[a-z][^>]*\sstyle\s*=|<style[\s>]/i.test(t)) fail(`${local(page)}: inline style; put it in a stylesheet`);
+  if (/<[a-z](?:[^>"']|"[^"]*"|'[^']*')*?\sstyle\s*=|<style[\s>]/i.test(t)) fail(`${local(page)}: inline style; put it in a stylesheet`);
   const canonical = canonicalOf(t), noindex = t.includes('<meta name="robots" content="noindex">');
   if (page === NOT_FOUND) { if (canonical || !noindex) fail("404.html: must be noindex, with no canonical link"); }
   else if (canonical !== SITE + local(page)) fail(`${local(page)}: canonical link is ${canonical}, not ${SITE + local(page)}`);

@@ -26,7 +26,8 @@ describes what people can install. `TAG=v1.0.8 npm run build` builds for another
 the sitemap, `robots.txt` and the links of the 404 page are made from it.
 
 `SITE_URL=https://… npm run check:live` checks a published site: its pages, `robots.txt`, the search
-index, the downloads, and that an unknown address answers 404. **Deploy** runs it at the end.
+index, the downloads, and that an unknown address answers 404. With `BUILD_ID`, it also waits until every
+file is the one of that build, as `build.json` lists them. **Deploy** runs it at the end.
 
 ## What is where
 

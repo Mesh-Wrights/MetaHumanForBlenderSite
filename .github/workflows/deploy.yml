@@ -2,7 +2,7 @@
 # First set Settings, Pages, Source to "GitHub Actions".
 # Three jobs: the build runs our code and the packages with read rights only; the deploy job, the only
 # one allowed to publish, runs no code of ours; then the published site is checked, once the host serves
-# this build's pages (each carries its BUILD_ID).
+# every file of this build (build.json lists them with their SHA-256).
 name: Deploy
 on:
   workflow_dispatch:

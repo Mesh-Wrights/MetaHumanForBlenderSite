@@ -3,6 +3,7 @@
 //   npm run build            latest release
 //   TAG=v1.0.8 npm run build a given release
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import MarkdownIt from "markdown-it";
@@ -14,7 +15,8 @@ const SRC = path.join(ROOT, "src");
 const DIST = path.join(ROOT, "dist");
 const SITE = process.env.SITE_URL ?? "https://mesh-wrights.github.io/MetaHumanForBlenderSite/";
 const BASE = siteUrl(SITE).pathname;                      // where the site starts on its host: links that work from any depth
-// Deploy marks what it builds, so its check can tell the new pages from the previous ones still in a cache
+// Deploy names what it builds: build.json then lists every file with its SHA-256, so the check after the
+// deployment can tell this build's files from the previous ones still in a cache
 const BUILD = process.env.BUILD_ID ?? "";
 if (BUILD && !BUILD_FORM.test(BUILD)) throw new Error(`unexpected BUILD_ID ${BUILD}`);
 const CACHE = path.join(ROOT, ".cache");
@@ -208,7 +210,7 @@ function out(file, text) {
 const rel = await release();
 const docs = upstream(rel.tag);
 const common = {
-  site: SITE, build: BUILD ? `<meta name="build" content="${BUILD}">` : "",
+  site: SITE,
   version: rel.version, tag: rel.tag, date: rel.date, notes: rel.notes, repo: `https://github.com/${REPO}`,
   win: rel.win.url, winsize: rel.win.size, mac: rel.mac.url, macsize: rel.mac.size, zip: rel.zip.url, zipsize: rel.zip.size,
 };
@@ -271,10 +273,14 @@ out("404.html", page("404.html", {
 // what search engines may read, and every page they should know
 const listed = ["", "docs/", ...PAGES.map(([, s]) => `docs/${s}/`)];
 out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-${BUILD ? `<!-- build ${BUILD} -->\n` : ""}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${listed.map((p) => `  <url><loc>${esc(SITE + p)}</loc></url>`).join("\n")}
 </urlset>
 `);
 // read only at the root of a host: on a site in a folder (GitHub Pages) it changes nothing
-out("robots.txt", `${BUILD ? `# build ${BUILD}\n` : ""}User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+out("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+if (BUILD) {
+  const files = fs.readdirSync(DIST, { recursive: true }).map((f) => f.replace(/\\/g, "/")).filter((f) => fs.statSync(path.join(DIST, f)).isFile()).sort();
+  out("build.json", JSON.stringify({ build: BUILD, files: Object.fromEntries(files.map((f) => [f, createHash("sha256").update(fs.readFileSync(path.join(DIST, f))).digest("hex")])) }, null, 1));
+}
 console.log(`dist/: release ${rel.version}, ${PAGES.length} guide pages, ${rendered.reduce((n, r) => n + r.fixes.length, 0)} fixes`);

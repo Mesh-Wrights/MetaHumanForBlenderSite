@@ -2,9 +2,10 @@
 // address, and so do robots.txt, the search index, the sharing picture and the downloads; an unknown
 // address answers 404 with our page.
 //   SITE_URL=https://example.org/ npm run check:live
-// With BUILD_ID, the pages, the sitemap and robots.txt must carry that build's mark: right after a
-// deployment the host can still serve the previous files for a few minutes, so a failed round is tried
-// again every 30 seconds, for WAIT minutes (12 by default).
+// With BUILD_ID, every file that build.json lists must be served as that build made it, byte for byte:
+// right after a deployment the host can still serve previous files for a few minutes, so a failed round
+// is tried again every 30 seconds, for WAIT minutes (12 by default).
+import { createHash } from "node:crypto";
 import { BUILD as BUILD_FORM, siteUrl, sitemapUrls } from "./site.mjs";
 
 const SITE = process.env.SITE_URL ?? "", BUILD = process.env.BUILD_ID ?? "", WAIT = Number(process.env.WAIT ?? 12);
@@ -15,8 +16,10 @@ const end = Date.now() + WAIT * 60e3;
 
 async function get(url, method = "GET") {
   const r = await fetch(url, { method, redirect: "follow", headers: { "User-Agent": "site-check" }, signal: AbortSignal.timeout(30e3) });
-  return { status: r.status, type: r.headers.get("content-type") ?? "", text: method === "GET" ? await r.text() : "" };
+  const bytes = method === "GET" ? Buffer.from(await r.arrayBuffer()) : Buffer.alloc(0);
+  return { status: r.status, type: r.headers.get("content-type") ?? "", bytes, text: bytes.toString("utf8") };
 }
+const sha256 = (b) => createHash("sha256").update(b).digest("hex");
 
 async function round() {
   const problems = [];
@@ -30,16 +33,34 @@ async function round() {
   };
   const status = (n) => (r) => r.status !== n && `answers ${r.status}, not ${n}`;
   const type = (t) => (r) => !r.type.startsWith(t) && `is ${r.type || "sent with no type"}, not ${t}`;
-  const marked = (mark) => (r) => BUILD && !r.text.includes(mark) && `is not build ${BUILD} yet`;
-  const page = (r) => type("text/html")(r) || marked(`<meta name="build" content="${BUILD}">`)(r);
+  const page = type("text/html");
 
-  await want(`${SITE}robots.txt`, (r) => status(200)(r) || marked(`# build ${BUILD}\n`)(r)
+  // every file of the build, as it made it
+  if (BUILD) {
+    let files = {};
+    await want(`${SITE}build.json`, (r) => {
+      if (r.status !== 200) return status(200)(r);
+      let m;
+      try { m = JSON.parse(r.text); } catch { return "is not JSON"; }
+      if (m.build !== BUILD) return `is build ${m.build}, not ${BUILD} yet`;
+      files = m.files ?? {};
+      if (!Object.keys(files).length) return "lists no file";
+    });
+    const queue = Object.entries(files);
+    await Promise.all(Array.from({ length: 8 }, async () => {
+      for (let f; (f = queue.shift());) {
+        const [name, hash] = f, url = SITE + name.split("/").map(encodeURIComponent).join("/");
+        await want(url, (r) => status(200)(r) || (sha256(r.bytes) !== hash && "is not this build's file yet"));
+      }
+    }));
+  }
+
+  await want(`${SITE}robots.txt`, (r) => status(200)(r)
     || (!r.text.split(/\r?\n/).includes(`Sitemap: ${SITE}sitemap.xml`) && "doesn't give the sitemap"));
   let pages = [];
   await want(`${SITE}sitemap.xml`, (r) => {
     if (r.status !== 200) return status(200)(r);
     try { pages = sitemapUrls(r.text); } catch (e) { return e.message; }
-    return marked(`<!-- build ${BUILD} -->`)(r);
   });
   const downloads = new Set();
   for (const url of pages) {
