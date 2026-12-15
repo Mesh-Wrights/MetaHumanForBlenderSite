@@ -2,13 +2,16 @@
 // address, and so do robots.txt, the search index, the sharing picture and the downloads; an unknown
 // address answers 404 with our page.
 //   SITE_URL=https://example.org/ npm run check:live
-// With BUILD_ID, every file that build.json lists must be served as that build made it, byte for byte:
-// right after a deployment the host can still serve previous files for a few minutes, so a failed round
+// With BUILD_ID, every file that build.json lists must be served as that build made it, byte for byte,
+// at its own address and, for a page, at its folder's; with BUILD_SHA256, build.json itself must be the
+// one the build wrote. Right after a deployment the host can still serve previous files for a few minutes, so a failed round
 // is tried again every 30 seconds, for WAIT minutes (12 by default).
 import { createHash } from "node:crypto";
 import { BUILD as BUILD_FORM, siteUrl, sitemapUrls } from "./site.mjs";
 
 const SITE = process.env.SITE_URL ?? "", BUILD = process.env.BUILD_ID ?? "", WAIT = Number(process.env.WAIT ?? 12);
+const LIST = (process.env.BUILD_SHA256 ?? "").toLowerCase();
+if (LIST && !/^[0-9a-f]{64}$/.test(LIST)) { console.log(`BUILD_SHA256 is not a SHA-256: ${LIST}`); process.exit(2); }
 try { siteUrl(SITE); } catch (e) { console.log(e.message); process.exit(2); }
 if (BUILD && !BUILD_FORM.test(BUILD)) { console.log(`unexpected BUILD_ID ${BUILD}`); process.exit(2); }
 if (!Number.isFinite(WAIT) || WAIT < 0) { console.log(`WAIT must be a number of minutes, not ${process.env.WAIT}`); process.exit(2); }
@@ -34,6 +37,7 @@ async function round() {
   const status = (n) => (r) => r.status !== n && `answers ${r.status}, not ${n}`;
   const type = (t) => (r) => !r.type.startsWith(t) && `is ${r.type || "sent with no type"}, not ${t}`;
   const page = type("text/html");
+  let notFound;                                    // the 404 page's SHA-256, when build.json gives it
 
   // every file of the build, as it made it
   if (BUILD) {
@@ -43,10 +47,13 @@ async function round() {
       let m;
       try { m = JSON.parse(r.text); } catch { return "is not JSON"; }
       if (m.build !== BUILD) return `is build ${m.build}, not ${BUILD} yet`;
+      if (LIST && sha256(r.bytes) !== LIST) return "is not the list this build wrote";
       files = m.files ?? {};
       if (!Object.keys(files).length) return "lists no file";
     });
-    const queue = Object.entries(files);
+    // a page answers at its folder's address too, which a cache keeps apart
+    const queue = Object.entries(files).flatMap(([name, hash]) => (/(^|\/)index\.html$/.test(name) ? [[name, hash], [name.replace(/index\.html$/, ""), hash]] : [[name, hash]]));
+    notFound = files["404.html"];
     await Promise.all(Array.from({ length: 8 }, async () => {
       for (let f; (f = queue.shift());) {
         const [name, hash] = f, url = SITE + name.split("/").map(encodeURIComponent).join("/");
@@ -73,7 +80,8 @@ async function round() {
     try { JSON.parse(r.text); } catch { return "is not JSON"; }
   });
   await want(`${SITE}img/social.jpg`, (r) => status(200)(r) || type("image/jpeg")(r));
-  await want(`${SITE}no/such-page-${Date.now()}/`, (r) => status(404)(r) || page(r) || (!r.text.includes("This page isn't here") && "is not our 404 page"));
+  await want(`${SITE}no/such-page-${Date.now()}/`, (r) => status(404)(r) || page(r) || (!r.text.includes("This page isn't here") && "is not our 404 page")
+    || (notFound && sha256(r.bytes) !== notFound && "is not this build's 404 page yet"));
   if (pages.length && !downloads.size) problems.push("no download link on the pages");
   for (const u of downloads) await want(u, status(200), "HEAD");
   return { problems, pages: pages.length, downloads: downloads.size };
