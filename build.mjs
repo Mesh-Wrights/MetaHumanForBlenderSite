@@ -229,10 +229,11 @@ if (road.checked !== rel.version) {
   console.log(`::warning::${text}`);
 }
 const item = (x) => `<li><strong>${x.url ? `<a href="${x.url}">${esc(x.name)}</a>` : esc(x.name)}</strong> ${esc(x.what)}</li>`;
+const lane = (xs) => xs.length ? xs.map(item).join("\n") : `<li class="none">Nothing for now.</li>`;
 out("index.html", page("index.html", {
   path: "", root: "./", docs: "docs/", title: "MetaHuman for Blender (unofficial): free, open source MetaHuman add-on",
   description: "A free, open source Blender add-on. Assemble a MetaHuman from its DNA, sculpt its expressions, fix how its body bends, and export it to Unreal Engine 5. Independent project, GPL-3.0.",
-  checked: road.checked, doing: road.doing.map(item).join("\n"), planned: road.planned.map(item).join("\n"), ideas: road.ideas.map(item).join("\n"),
+  checked: road.checked, doing: lane(road.doing), planned: lane(road.planned), ideas: lane(road.ideas),
 }));
 
 const rendered = PAGES.map((p) => ({ p, ...render(docs, p) }));

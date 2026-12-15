@@ -65,20 +65,23 @@
       <img class="plane" data-plane="maquette" src="img/bench/maquette.webp" width="358" height="487" alt="" loading="lazy">
       <img class="plane" data-plane="jar" src="img/bench/jar.webp" width="506" height="470" alt="" loading="lazy">
     </div>
-    <p class="bench-note">Press <kbd>N</kbd> in the 3D Viewport and open the MetaHuman tab. This is the Expression Editor, recorded in Blender with release {{version}}.</p>
+    <p class="bench-note">Press <kbd>N</kbd> in the 3D Viewport and open the MetaHuman tab. This is the Expression Editor in Blender, as in release {{version}}.</p>
   </div>
 </section>
 
 <section class="index" id="tools" aria-labelledby="t-index">
   <div class="head">
-    <div><p class="kick"><b>14</b> Tools</p><h2 id="t-index">Fourteen tools, one tab</h2></div>
-    <p class="lead">Each one has its own page in the documentation. Here they are in the order you will use them.</p>
+    <div><p class="kick"><b>17</b> Tools</p><h2 id="t-index">Seventeen tools, one tab</h2></div>
+    <p class="lead">Each one links to its part of the documentation. Here they are in the order you will use them.</p>
   </div>
   <div class="groups">
-    <div><h3>Build <span>03</span></h3><p>Put the character together</p><ul>
+    <div><h3>Build <span>06</span></h3><p>Put the character together</p><ul>
       <li><a href="docs/character-assembler/"><b>Character Assembler</b><span>Meshes, materials, skeleton, face board and live rig, from the DNA.</span></a></li>
       <li><a href="docs/character-assembler/#dress-the-character-bind-to-body"><b>Bind to Body</b><span>Give your clothes, hair cards or jewellery the body's skin weights.</span></a></li>
+      <li><a href="docs/character-assembler/#buttons-pockets-and-belts-bind-to-garment"><b>Bind to Garment</b><span>Keep buttons, pockets and belts on the garment they sit on.</span></a></li>
       <li><a href="docs/character-assembler/#check-where-the-skin-shows-through-penetration-report"><b>Penetration Report</b><span>Find where the skin pushes through, in millimetres.</span></a></li>
+      <li><a href="docs/character-assembler/#move-the-garment-back-above-the-skin-push-out"><b>Push Out</b><span>Move the garment back above the skin where it goes under.</span></a></li>
+      <li><a href="docs/character-assembler/#hide-the-skin-under-an-outfit-find-covered-skin"><b>Find Covered Skin</b><span>Mark the skin an outfit hides, so Unreal removes it.</span></a></li>
     </ul></div>
     <div><h3>Sculpt <span>06</span></h3><p>Change the face itself</p><ul>
       <li><a href="docs/expression-poses/"><b>Expression Poses</b><span>Sculpt an expression, or take its shape from a scan.</span></a></li>
@@ -107,7 +110,7 @@
     <p>The Expression Editor opens up the face itself. Sculpt with Blender's brushes, and the rig keeps working on top of your changes.</p>
     <dl>
       <div><dt><a href="docs/expression-poses/">Expression Poses</a></dt><dd>Sculpt an expression, or take its shape from a scan with the head's topology. Lock the ones you want to keep.</dd></div>
-      <div><dt><a href="docs/neutral-pose/">Neutral Pose</a></dt><dd>Reshape the face at rest. Joints and lower levels of detail follow, and the neck stays joined to the body. The Fit Report gives the distance to a reference mesh in millimetres.</dd></div>
+      <div><dt><a href="docs/neutral-pose/">Neutral Pose</a></dt><dd>Reshape the face at rest. Joints and lower levels of detail follow, and the neck stays joined to the body. To <a href="docs/neutral-pose/#reshape-the-neckline">reshape the neckline</a>, set Neck to Body Follows and the body comes with it. The Fit Report gives the distance to a reference mesh in millimetres.</dd></div>
       <div><dt><a href="docs/neutral-pose/#transfer-a-painted-texture-to-the-head">Transfer Texture</a></dt><dd>Bake the base colour of a painted head onto the MetaHuman's own UVs.</dd></div>
       <div><dt><a href="docs/skin-weights/">Skin Weights</a></dt><dd>Paint how the skin follows each face joint.</dd></div>
       <div><dt><a href="docs/joints-matching/">Joints Matching</a></dt><dd>Fit the joints to a reshaped face, and copy joint motion between expressions.</dd></div>
@@ -127,16 +130,17 @@
   </div>
   <figure>
     <a class="zoom" href="img/ui/face.webp" data-drift="0.04"><img src="img/ui/face.webp" width="1920" height="1080" loading="lazy" alt="Blender with the Face Rig panel open: a smiling clay-coloured MetaHuman beside its face board and tweaker controls"></a>
-    <figcaption><span><b>Recorded in Blender</b> with release {{version}}</span><span>Click the picture to see it full size</span></figcaption>
+    <figcaption><span><b>Recorded in Blender</b>, as in release {{version}}</span><span>Click the picture to see it full size</span></figcaption>
   </figure>
 </section>
 
 <section class="tool cloth" aria-labelledby="t-cloth">
   <div class="words">
     <p class="kick"><b>03</b> Build · Character Assembler</p>
-    <h2 id="t-cloth">Dress it, then find where the skin shows</h2>
-    <p><a href="docs/character-assembler/#dress-the-character-bind-to-body">Bind to Body</a> gives your own clothes, hair cards or jewellery the skin weights of the MetaHuman body.</p>
-    <p>The <a href="docs/character-assembler/#check-where-the-skin-shows-through-penetration-report">Penetration Report</a> then checks them against the skin, on one frame or a whole animation. It names the deepest spot in millimetres and can colour the garment where it goes under.</p>
+    <h2 id="t-cloth">Dress it, and keep the skin under the clothes</h2>
+    <p><a href="docs/character-assembler/#dress-the-character-bind-to-body">Bind to Body</a> gives your own clothes, hair cards or jewellery the skin weights of the MetaHuman body. With <a href="docs/character-assembler/#buttons-pockets-and-belts-bind-to-garment">Bind to Garment</a>, buttons, pockets and belts take the weights of the garment they sit on, so they stay on the cloth.</p>
+    <p>The <a href="docs/character-assembler/#check-where-the-skin-shows-through-penetration-report">Penetration Report</a> then checks them against the skin, on one frame or a whole animation. It names the deepest spot in millimetres and can colour the garment where it goes under. <a href="docs/character-assembler/#move-the-garment-back-above-the-skin-push-out">Push Out</a> moves those spots back above the skin, with the cloth around them.</p>
+    <p><a href="docs/character-assembler/#hide-the-skin-under-an-outfit-find-covered-skin">Find Covered Skin</a> marks the skin the outfit hides. <a href="docs/export-to-unreal/#hide-the-skin-under-the-clothes">Export to Unreal</a> then writes a mask that Unreal removes that skin with, so it can't poke through.</p>
   </div>
   <img class="art" data-tilt data-motion="cloth" src="img/art/garment.webp" width="907" height="1400" loading="lazy" alt="Illustration: a linen jacket on a clay torso, with red pins where the clay pushes through the cloth">
 </section>
