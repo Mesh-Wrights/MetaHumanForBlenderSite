@@ -83,6 +83,7 @@
 .planned li { background: var(--light); }
 .ideas ul { grid-template-columns: 1fr 1fr; }
 .ideas li { border: 1.5px dashed rgb(16 56 45 / .45); }
+.lanes li.none { padding: 0; border: 0; background: none; color: #234a3d; }
 
 /* download cards */
 .clay .download { gap: 32px; }
