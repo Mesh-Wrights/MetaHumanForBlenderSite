@@ -11,7 +11,9 @@ const REPO = "Mesh-Wrights/MetaHumanForBlender";
 const ROOT = import.meta.dirname;
 const SRC = path.join(ROOT, "src");
 const DIST = path.join(ROOT, "dist");
-const SITE = process.env.SITE_URL ?? "https://mesh-wrights.github.io/metahuman-for-blender-site/";
+const SITE = process.env.SITE_URL ?? "https://mesh-wrights.github.io/MetaHumanForBlenderSite/";
+if (!/^https?:\/\/[^/]+\/(?:[\w.-]+\/)*$/.test(SITE)) throw new Error(`SITE_URL must be an address ending with /, not ${SITE}`);
+const BASE = new URL(SITE).pathname;                      // where the site starts on its host: links that work from any depth
 const CACHE = path.join(ROOT, ".cache");
 const read = (f) => fs.readFileSync(path.join(SRC, f), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -27,9 +29,12 @@ async function release() {
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   const d = await r.json();
   if (!/^v[\w.-]+$/.test(d.tag_name)) throw new Error(`unexpected tag ${d.tag_name}`);
+  // the site links to these installers: they must be files of this release, in this repository
+  const home = `https://github.com/${REPO}/releases/download/${d.tag_name}/`;
   const asset = (re) => {
     const a = d.assets.find((x) => re.test(x.name));
     if (!a) throw new Error(`release ${d.tag_name} has no file like ${re}`);
+    if (a.browser_download_url !== home + encodeURIComponent(a.name)) throw new Error(`release ${d.tag_name}: ${a.browser_download_url} is not ${home}${a.name}`);
     return { url: a.browser_download_url, name: a.name, size: `${(a.size / 1e6).toFixed(1)} MB` };
   };
   return {
@@ -64,7 +69,21 @@ const GROUPS = [
     ["groom-exporter", "groom-exporter", "Groom Exporter", "Export hair as Alembic grooms"]]],
   ["Send it back", [["export-to-unreal", "export-to-unreal", "Export to Unreal", "DNA, FBX and face animation curves"]]],
 ];
+// what search engines show under each page's title: what the page helps to do, in the words people search with
+const DESCRIPTION = {
+  "getting-started": "Install the free MetaHuman for Blender add-on, check what you need first, and find where each of its tools sits in Blender.",
+  "character-assembler": "Bring a MetaHuman into Blender from its DNA files, with meshes, materials and a live face and body rig, then fit your own clothes to its body.",
+  "face-rig": "Animate a MetaHuman's face in Blender with the face board or the raw control curves that Unreal reads, then bake it to play anywhere.",
+  "neutral-pose": "Reshape a MetaHuman's face at rest in Blender, and its expressions follow. Measure the fit to a reference mesh, transfer a painted texture.",
+  "expression-poses": "Change how each expression moves a MetaHuman's face in Blender: sculpt it, take its shape from another mesh, see what the game LOD keeps.",
+  "skin-weights": "Paint how each face joint moves a MetaHuman's skin in Blender, and store the weights back in its DNA file.",
+  "joints-matching": "Fit a MetaHuman's face joints to a reshaped face in Blender, and copy joint motion from one expression to another.",
+  "pose-editor": "Edit the RBF corrective poses that keep a MetaHuman's shoulders, elbows, knees and neck in shape when they bend, in Blender.",
+  "groom-exporter": "Export hair made with Blender's Curves to Alembic files that Unreal Engine imports as MetaHuman grooms, guides included.",
+  "export-to-unreal": "Send a MetaHuman from Blender back to Unreal Engine 5: its DNA files, an FBX, the face animation curves and a script that loads them.",
+};
 const PAGES = GROUPS.flatMap(([, p]) => p);
+for (const [, slug] of PAGES) if (!DESCRIPTION[slug]) throw new Error(`no description for ${slug}`);
 const SLUG = Object.fromEntries(PAGES.map(([file, slug]) => [file, slug]));
 
 // GitHub's heading anchors, so links written for GitHub keep working here
@@ -89,6 +108,8 @@ function size(file) {
   return null;
 }
 
+const PICTURES = new Set();                               // the guide's pictures that its pages show: only these are published
+
 function render(docs, [file, slug, title]) {
   const md = new MarkdownIt({ html: true });
   const id = slugger();
@@ -111,6 +132,7 @@ function render(docs, [file, slug, title]) {
     const alt = esc(t[i].content), f = path.join(docs, src);
     const wh = size(f), large = src.replace(/\.gif$/, "_large.webp");
     const full = fs.existsSync(path.join(docs, large)) ? large : src;
+    PICTURES.add(src).add(full);
     const to = (s) => "../../img/guide/" + s.replace(/^images\//, "");
     return `<a class="zoom" href="${to(full)}"><img src="${to(src)}" alt="${alt}" loading="lazy"${wh ? ` width="${wh[0]}" height="${wh[1]}"` : ""}></a>`;
   };
@@ -124,6 +146,17 @@ function render(docs, [file, slug, title]) {
   };
   md.renderer.rules.table_open = () => '<div class="table"><table>';
   md.renderer.rules.table_close = () => "</table></div>";
+  // a column's alignment becomes a class, as the pages carry no inline style
+  md.renderer.rules.th_open = md.renderer.rules.td_open = (t, i, o, e, self) => {
+    const style = t[i].attrGet("style");
+    if (style) {
+      const m = style.match(/^text-align:(left|center|right)$/);
+      if (!m) throw new Error(`${file}.md: unexpected table style ${style}`);
+      t[i].attrs = t[i].attrs.filter(([k]) => k !== "style");
+      t[i].attrJoin("class", `align-${m[1]}`);
+    }
+    return self.renderToken(t, i, o);
+  };
 
   let text = fs.readFileSync(path.join(docs, `${file}.md`), "utf8").replace(/\r\n/g, "\n");
   text = text.replace(/^\*Part of the \[[\s\S]*?\*\n/m, "");          // the site has its own navigation
@@ -155,8 +188,11 @@ const fill = (t, v) => t.replace(/\{\{(\w+)\}\}/g, (_, k) => {
   return v[k];
 });
 
+// path: where the page is published, under SITE; null for a page that must not be indexed
 function page(name, vars) {
   const all = { ...common, ...vars };
+  all.canonical = all.path == null ? '<meta name="robots" content="noindex">'
+    : `<meta property="og:url" content="${SITE}${all.path}">\n<link rel="canonical" href="${SITE}${all.path}">`;
   const v = { ...all, head: fill(read("partials/head.html"), all), header: fill(read("partials/header.html"), all), footer: fill(read("partials/footer.html"), all) };
   return fill(read(name), v);
 }
@@ -177,7 +213,6 @@ const common = {
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.cpSync(path.join(SRC, "assets"), path.join(DIST, "assets"), { recursive: true });
 fs.cpSync(path.join(SRC, "img"), path.join(DIST, "img"), { recursive: true });
-fs.cpSync(path.join(docs, "images"), path.join(DIST, "img", "guide"), { recursive: true });
 const font = path.join(ROOT, "node_modules", "@fontsource-variable", "mona-sans");
 fs.copyFileSync(path.join(font, "files", "mona-sans-latin-wdth-normal.woff2"), path.join(DIST, "assets", "mona-sans.woff2"));
 fs.copyFileSync(path.join(font, "LICENSE"), path.join(DIST, "assets", "mona-sans-LICENSE.txt"));
@@ -196,13 +231,15 @@ out("index.html", page("index.html", {
 }));
 
 const rendered = PAGES.map((p) => ({ p, ...render(docs, p) }));
+// the guide's pages by group, as the documentation home lists them
+const tools = (base) => GROUPS.map(([g, ps]) => `<div><h3>${g}</h3><ul>${ps.map(([, s, t, w]) => `<li><a href="${base}${s}/">${t}</a><span>${w}</span></li>`).join("")}</ul></div>`).join("\n");
 const nav = (current, base, toc = "") => GROUPS.map(([g, ps]) => `<li><span>${g}</span><ul>${ps.map(([, s, t]) =>
   `<li><a href="${base}${s}/"${s === current ? ' aria-current="page"' : ""}>${t}</a>${s === current ? toc : ""}</li>`).join("")}</ul></li>`).join("\n");
 
 rendered.forEach(({ p: [file, slug, title, what], html, toc }, i) => {
   const step = (j, word) => PAGES[j] ? `<a href="../${PAGES[j][1]}/"><span>${word}</span>${PAGES[j][2]}</a>` : "<span></span>";
   out(`docs/${slug}/index.html`, page("doc.html", {
-    path: `docs/${slug}/`, root: "../../", docs: "../", title: `${title}: MetaHuman for Blender documentation`, description: `${what}. Guide for MetaHuman for Blender ${rel.version}.`,
+    path: `docs/${slug}/`, root: "../../", docs: "../", title: `${title}: MetaHuman for Blender documentation`, description: DESCRIPTION[slug],
     content: html,
     nav: nav(slug, "../", `<ul class="toc">${toc.filter((t) => t.level === 2).map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join("")}</ul>`),
     source: `https://github.com/${REPO}/blob/${rel.tag}/docs/${file}.md`, prev: step(i - 1, "Previous"), following: step(i + 1, "Next"),
@@ -210,10 +247,31 @@ rendered.forEach(({ p: [file, slug, title, what], html, toc }, i) => {
 });
 out("docs/index.html", page("docs.html", {
   path: "docs/", root: "../", docs: "./", title: "Documentation: MetaHuman for Blender", description: `Guide for MetaHuman for Blender ${rel.version}: install it, assemble a MetaHuman, edit its face and body, and export it to Unreal Engine 5.`,
-  tools: GROUPS.map(([g, ps]) => `<div><h3>${g}</h3><ul>${ps.map(([, s, t, w]) => `<li><a href="${s}/">${t}</a><span>${w}</span></li>`).join("")}</ul></div>`).join("\n"),
+  tools: tools(""),
   fixes: rendered.filter((r) => r.fixes.length).map(({ p, fixes }) => `<details><summary>${p[2]} <span>${fixes.length}</span></summary><ul>${fixes.map((f) =>
     `<li><a href="${p[1]}/#${f.id}">${esc(f.text)}</a></li>`).join("")}</ul></details>`).join("\n"),
 }));
 out("docs/search.json", JSON.stringify(rendered.flatMap((r) => r.index)));
-out(".nojekyll", "");
+for (const p of PICTURES) {
+  const to = path.join(DIST, "img", "guide", p.replace(/^images\//, ""));
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.copyFileSync(path.join(docs, p), to);
+}
+
+// for an address that has no page; its links start from the host, as it answers at any depth
+out("404.html", page("404.html", {
+  path: null, root: BASE, docs: `${BASE}docs/`, title: "Page not found: MetaHuman for Blender",
+  description: "This address has no page. The landing page, the documentation and the download of MetaHuman for Blender are one click away.",
+  tools: tools(`${BASE}docs/`),
+}));
+
+// what search engines may read, and every page they should know
+const listed = ["", "docs/", ...PAGES.map(([, s]) => `docs/${s}/`)];
+out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${listed.map((p) => `  <url><loc>${esc(SITE + p)}</loc></url>`).join("\n")}
+</urlset>
+`);
+// read only at the root of a host: on a site in a folder (GitHub Pages) it changes nothing
+out("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 console.log(`dist/: release ${rel.version}, ${PAGES.length} guide pages, ${rendered.reduce((n, r) => n + r.fixes.length, 0)} fixes`);

@@ -1,0 +1,18 @@
+# Keeps the packages and the GitHub Actions up to date, once a month, in one pull request each.
+# The actions are pinned to a commit: Dependabot moves the commit and the version written beside it.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      packages:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

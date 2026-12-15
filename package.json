@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build.mjs",
     "serve": "node serve.mjs",
-    "test": "node check.mjs"
+    "test": "node check.mjs",
+    "check:live": "node check-live.mjs"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "5.3.1",
