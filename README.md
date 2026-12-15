@@ -51,7 +51,8 @@ The guide itself is edited in the add-on's repository, in `docs/`.
 ## After a release of the add-on
 
 1. In `src/roadmap.json`, take out what shipped and set `checked` to the new version. Until then the
-   build warns and **Deploy** refuses to run.
+   build warns, and **Check** (on every pull request) and **Deploy** fail. A new guide page also needs
+   its place in `GROUPS` and its description in `DESCRIPTION`, in `build.mjs`.
 2. Add new tools to `src/index.html`, and remove what is no longer true.
 3. Run the **Deploy** workflow. It ends by checking the published site.
 
