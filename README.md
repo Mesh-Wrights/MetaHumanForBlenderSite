@@ -42,6 +42,7 @@ index, the downloads, and that an unknown address answers 404. **Deploy** runs i
 | `src/img/bench`, `art` | Generated illustrations |
 | `build.mjs` | Builds `dist/`, with `sitemap.xml` and `robots.txt` |
 | `check.mjs`, `check-live.mjs` | Check `dist/`, and the published site |
+| `site.mjs` | The form of the site's address and of its sitemap, shared by the three |
 | `tools/` | Makes the pictures in `src/img` from the originals |
 
 The guide itself is edited in the add-on's repository, in `docs/`.

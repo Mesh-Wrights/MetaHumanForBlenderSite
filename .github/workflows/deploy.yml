@@ -1,7 +1,8 @@
 # Publishes to GitHub Pages, by hand: Actions, Deploy, Run workflow.
 # First set Settings, Pages, Source to "GitHub Actions".
 # Three jobs: the build runs our code and the packages with read rights only; the deploy job, the only
-# one allowed to publish, runs no code of ours; then the published site is checked.
+# one allowed to publish, runs no code of ours; then the published site is checked, once the host serves
+# this build's pages (each carries its BUILD_ID).
 name: Deploy
 on:
   workflow_dispatch:
@@ -16,6 +17,7 @@ jobs:
       pages: read
     outputs:
       site: ${{ steps.pages.outputs.base_url }}/
+      build: ${{ github.sha }}.${{ github.run_id }}.${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,6 +33,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SITE_URL: ${{ steps.pages.outputs.base_url }}/
+          BUILD_ID: ${{ github.sha }}.${{ github.run_id }}.${{ github.run_attempt }}
           STRICT: 1
       - run: npm test
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
@@ -63,3 +66,4 @@ jobs:
       - run: npm run check:live
         env:
           SITE_URL: ${{ needs.build.outputs.site }}
+          BUILD_ID: ${{ needs.build.outputs.build }}

@@ -6,14 +6,17 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import MarkdownIt from "markdown-it";
+import { BUILD as BUILD_FORM, siteUrl } from "./site.mjs";
 
 const REPO = "Mesh-Wrights/MetaHumanForBlender";
 const ROOT = import.meta.dirname;
 const SRC = path.join(ROOT, "src");
 const DIST = path.join(ROOT, "dist");
 const SITE = process.env.SITE_URL ?? "https://mesh-wrights.github.io/MetaHumanForBlenderSite/";
-if (!/^https?:\/\/[^/]+\/(?:[\w.-]+\/)*$/.test(SITE)) throw new Error(`SITE_URL must be an address ending with /, not ${SITE}`);
-const BASE = new URL(SITE).pathname;                      // where the site starts on its host: links that work from any depth
+const BASE = siteUrl(SITE).pathname;                      // where the site starts on its host: links that work from any depth
+// Deploy marks what it builds, so its check can tell the new pages from the previous ones still in a cache
+const BUILD = process.env.BUILD_ID ?? "";
+if (BUILD && !BUILD_FORM.test(BUILD)) throw new Error(`unexpected BUILD_ID ${BUILD}`);
 const CACHE = path.join(ROOT, ".cache");
 const read = (f) => fs.readFileSync(path.join(SRC, f), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -73,10 +76,10 @@ const GROUPS = [
 const DESCRIPTION = {
   "getting-started": "Install the free MetaHuman for Blender add-on, check what you need first, and find where each of its tools sits in Blender.",
   "character-assembler": "Bring a MetaHuman into Blender from its DNA files, with meshes, materials and a live face and body rig, then fit your own clothes to its body.",
-  "face-rig": "Animate a MetaHuman's face in Blender with the face board or the raw control curves that Unreal reads, then bake it to play anywhere.",
+  "face-rig": "Animate a MetaHuman's face in Blender with the face board or the raw control curves that Unreal reads, then bake it for playback and rendering.",
   "neutral-pose": "Reshape a MetaHuman's face at rest in Blender, and its expressions follow. Measure the fit to a reference mesh, transfer a painted texture.",
   "expression-poses": "Change how each expression moves a MetaHuman's face in Blender: sculpt it, take its shape from another mesh, see what the game LOD keeps.",
-  "skin-weights": "Paint how each face joint moves a MetaHuman's skin in Blender, and store the weights back in its DNA file.",
+  "skin-weights": "Paint how each face joint moves a MetaHuman's skin in Blender, and save the weights in a working copy of its DNA.",
   "joints-matching": "Fit a MetaHuman's face joints to a reshaped face in Blender, and copy joint motion from one expression to another.",
   "pose-editor": "Edit the RBF corrective poses that keep a MetaHuman's shoulders, elbows, knees and neck in shape when they bend, in Blender.",
   "groom-exporter": "Export hair made with Blender's Curves to Alembic files that Unreal Engine imports as MetaHuman grooms, guides included.",
@@ -205,7 +208,7 @@ function out(file, text) {
 const rel = await release();
 const docs = upstream(rel.tag);
 const common = {
-  site: SITE,
+  site: SITE, build: BUILD ? `<meta name="build" content="${BUILD}">` : "",
   version: rel.version, tag: rel.tag, date: rel.date, notes: rel.notes, repo: `https://github.com/${REPO}`,
   win: rel.win.url, winsize: rel.win.size, mac: rel.mac.url, macsize: rel.mac.size, zip: rel.zip.url, zipsize: rel.zip.size,
 };
@@ -268,10 +271,10 @@ out("404.html", page("404.html", {
 // what search engines may read, and every page they should know
 const listed = ["", "docs/", ...PAGES.map(([, s]) => `docs/${s}/`)];
 out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${BUILD ? `<!-- build ${BUILD} -->\n` : ""}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${listed.map((p) => `  <url><loc>${esc(SITE + p)}</loc></url>`).join("\n")}
 </urlset>
 `);
 // read only at the root of a host: on a site in a folder (GitHub Pages) it changes nothing
-out("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+out("robots.txt", `${BUILD ? `# build ${BUILD}\n` : ""}User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 console.log(`dist/: release ${rel.version}, ${PAGES.length} guide pages, ${rendered.reduce((n, r) => n + r.fixes.length, 0)} fixes`);
