@@ -39,7 +39,10 @@ jobs:
       - run: npm test
       # the check job trusts build.json only if the site serves this very list
       - id: list
-        run: echo "sha256=$(sha256sum dist/build.json | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+        run: |
+          sum=$(sha256sum dist/build.json | cut -d ' ' -f 1)
+          [ ${#sum} -eq 64 ] || { echo "no SHA-256 for build.json"; exit 1; }
+          echo "sha256=$sum" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
