@@ -1,0 +1,2 @@
+/* Without JavaScript: the face sliders and the guide's search can't work, so they don't show. */
+.board, .search { display: none; }
