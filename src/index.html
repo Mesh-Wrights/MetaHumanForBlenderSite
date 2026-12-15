@@ -47,7 +47,7 @@
   <ol>
     <li><div class="pic"><img data-motion="mouth" src="img/art/armature.webp" width="778" height="1400" alt="Illustration: a wire armature of a head with the first lumps of clay on it" loading="lazy"><span aria-hidden="true">01</span></div><h3>Bring the DNA</h3><p>Use Export to DCC in MetaHuman Creator. Each character is one folder: head.dna, body.dna and its maps.</p></li>
     <li><div class="pic"><img src="img/bench/maquette.webp" width="358" height="487" alt="Illustration: a roughly blocked-out clay head on a stand" loading="lazy"><span aria-hidden="true">02</span></div><h3>Assemble it</h3><p>The <a href="docs/character-assembler/">Character Assembler</a> builds the meshes, materials, skeleton, face board and live rig.</p></li>
-    <li><div class="pic"><img src="img/turn/13.webp" width="720" height="800" alt="A clay bust with dark green hair, smiling" loading="lazy"><span aria-hidden="true">03</span></div><h3>Sculpt and move</h3><p>Reshape the face, sculpt its expressions, keep the shoulder when the arm goes up, and animate from the face board.</p></li>
+    <li><div class="pic"><img src="img/turn/13.webp" width="720" height="800" alt="A clay bust with dark green hair, smiling" loading="lazy"><span aria-hidden="true">03</span></div><h3>Sculpt and move</h3><p>Reshape the face and the body, sculpt the expressions, keep the shoulder when the arm goes up, and animate from the face board.</p></li>
     <li><div class="pic"><img data-motion="cloth" src="img/art/garment.webp" width="907" height="1400" alt="Illustration: a linen jacket on a clay torso" loading="lazy"><span aria-hidden="true">04</span></div><h3>Dress and send</h3><p>Bind your own clothes, find where the skin shows, export the hair, then send the character back to Unreal.</p></li>
   </ol>
 </section>
@@ -71,7 +71,7 @@
 
 <section class="index" id="tools" aria-labelledby="t-index">
   <div class="head">
-    <div><p class="kick"><b>17</b> Tools</p><h2 id="t-index">Seventeen tools, one tab</h2></div>
+    <div><p class="kick"><b>19</b> Tools</p><h2 id="t-index">Nineteen tools, one tab</h2></div>
     <p class="lead">Each one links to its part of the documentation. Here they are in the order you will use them.</p>
   </div>
   <div class="groups">
@@ -83,13 +83,15 @@
       <li><a href="docs/character-assembler/#move-the-garment-back-above-the-skin-push-out"><b>Push Out</b><span>Move the garment back above the skin where it goes under.</span></a></li>
       <li><a href="docs/character-assembler/#hide-the-skin-under-an-outfit-find-covered-skin"><b>Find Covered Skin</b><span>Mark the skin an outfit hides, so Unreal removes it.</span></a></li>
     </ul></div>
-    <div><h3>Sculpt <span>06</span></h3><p>Change the face itself</p><ul>
+    <div><h3>Sculpt <span>08</span></h3><p>Reshape the face and the body</p><ul>
       <li><a href="docs/expression-poses/"><b>Expression Poses</b><span>Sculpt an expression, or take its shape from a scan.</span></a></li>
       <li><a href="docs/neutral-pose/"><b>Neutral Pose</b><span>Reshape the face at rest; joints and LODs follow.</span></a></li>
+      <li><a href="docs/neutral-pose/#from-a-head-of-any-topology"><b>Any Topology</b><span>Wrap the head onto a sculpt, a scan or a generated model.</span></a></li>
       <li><a href="docs/neutral-pose/#transfer-a-painted-texture-to-the-head"><b>Transfer Texture</b><span>Bake a painted head onto the MetaHuman's UVs.</span></a></li>
       <li><a href="docs/skin-weights/"><b>Skin Weights</b><span>Paint how the skin follows each face joint.</span></a></li>
       <li><a href="docs/joints-matching/"><b>Joints Matching</b><span>Fit the joints to a reshaped face.</span></a></li>
       <li><a href="docs/expression-poses/#see-the-face-as-the-game-shows-it"><b>Game LOD</b><span>See what each expression still moves in your game.</span></a></li>
+      <li><a href="docs/body-shape/"><b>Body Shape</b><span>Resculpt the body; the limb joints and LODs follow.</span></a></li>
     </ul></div>
     <div><h3>Move <span>03</span></h3><p>Make it act</p><ul>
       <li><a href="docs/face-rig/"><b>Face Rig</b><span>The face board runs live while you work.</span></a></li>
@@ -111,6 +113,7 @@
     <dl>
       <div><dt><a href="docs/expression-poses/">Expression Poses</a></dt><dd>Sculpt an expression, or take its shape from a scan with the head's topology. Lock the ones you want to keep.</dd></div>
       <div><dt><a href="docs/neutral-pose/">Neutral Pose</a></dt><dd>Reshape the face at rest. Joints and lower levels of detail follow, and the neck stays joined to the body. To <a href="docs/neutral-pose/#reshape-the-neckline">reshape the neckline</a>, set Neck to Body Follows and the body comes with it. The Fit Report gives the distance to a reference mesh in millimetres.</dd></div>
+      <div><dt><a href="docs/neutral-pose/#from-a-head-of-any-topology">Any Topology</a></dt><dd>Start from a sculpt, a scan or a generated model with vertices of its own. Click a few landmarks on it, and Neutral From Mesh wraps the MetaHuman head onto its shape, skull and ears included, keeping the head's rig and expressions.</dd></div>
       <div><dt><a href="docs/neutral-pose/#transfer-a-painted-texture-to-the-head">Transfer Texture</a></dt><dd>Bake the base colour of a painted head onto the MetaHuman's own UVs.</dd></div>
       <div><dt><a href="docs/skin-weights/">Skin Weights</a></dt><dd>Paint how the skin follows each face joint.</dd></div>
       <div><dt><a href="docs/joints-matching/">Joints Matching</a></dt><dd>Fit the joints to a reshaped face, and copy joint motion between expressions.</dd></div>
@@ -130,7 +133,7 @@
   </div>
   <figure>
     <a class="zoom" href="img/ui/face.webp" data-drift="0.04"><img src="img/ui/face.webp" width="1920" height="1080" loading="lazy" alt="Blender with the Face Rig panel open: a smiling clay-coloured MetaHuman beside its face board and tweaker controls"></a>
-    <figcaption><span><b>Recorded in Blender</b>, as in release {{version}}</span><span>Click the picture to see it full size</span></figcaption>
+    <figcaption><span><b>Recorded in Blender</b>: the Face Rig panel as in release {{version}}</span><span>Click the picture to see it full size</span></figcaption>
   </figure>
 </section>
 

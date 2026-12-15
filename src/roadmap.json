@@ -1,18 +1,13 @@
 {
-  "checked": "1.0.10",
-  "doing": [
+  "checked": "1.1.0",
+  "doing": [],
+  "planned": [
     {
-      "name": "Neutral From Mesh, any topology",
-      "what": "Start from a head that doesn't share the MetaHuman topology.",
-      "url": "https://github.com/Mesh-Wrights/MetaHumanForBlender/pull/77"
-    },
-    {
-      "name": "Body joints and lower LODs",
-      "what": "Match the joints and carry edits to lower levels of detail on the body, as on the face.",
-      "url": "https://github.com/Mesh-Wrights/MetaHumanForBlender/pull/78"
+      "name": "Body Shape from a mesh",
+      "what": "Give the body the shape of another mesh with its topology, as Neutral From Mesh does for the head.",
+      "url": "https://github.com/Mesh-Wrights/MetaHumanForBlender/issues/35"
     }
   ],
-  "planned": [],
   "ideas": [
     {
       "name": "One-Click Unreal Sync",
