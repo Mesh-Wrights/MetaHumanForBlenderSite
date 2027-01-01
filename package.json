@@ -10,7 +10,7 @@
     "check:live": "node check-live.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/mona-sans": "5.3.1",
-    "markdown-it": "15.0.3"
+    "@fontsource-variable/mona-sans": "6.0.1",
+    "markdown-it": "15.2.2"
   }
 }
